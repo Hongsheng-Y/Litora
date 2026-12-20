@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="528" viewBox="0 0 1160 528" role="img" aria-labelledby="title desc">
+<title id="title">Litora 的本地推荐架构</title>
+<desc id="desc">合并订阅并去重，按画像筛选和评分，按比例和多样性组批。反馈影响下一批，模型只参与后续解读与问答。</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#121a31"/><stop offset=".61" stop-color="#0c1020"/><stop offset="1" stop-color="#13112a"/></linearGradient>
+ <linearGradient id="card" x2="0" y2="1"><stop stop-color="#1b2540"/><stop offset="1" stop-color="#141c31"/></linearGradient>
+ <marker id="arrow" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M0 0L5 3 0 6" fill="none" stroke="#95adec" stroke-width="1.2"/></marker>
+ <marker id="mint" markerWidth="6" markerHeight="6" refX="4" refY="3" orient="auto"><path d="M0 0L5 3 0 6" fill="none" stroke="#64d6c5" stroke-width="1.2"/></marker>
+</defs>
+<rect width="1160" height="528" rx="24" fill="url(#bg)"/>
+<g font-family="Inter, Segoe UI, -apple-system, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<svg x="32" y="25" width="42" height="42" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<defs>
+<linearGradient id="p" x1=".3" y1="0" x2=".7" y2="1"><stop stop-color="#d2f7ff"/><stop offset=".31" stop-color="#69cfff"/><stop offset=".8" stop-color="#3865ff"/><stop offset="1" stop-color="#7384ff"/></linearGradient>
+<linearGradient id="b" x1="0" y1=".7" x2="1" y2=".2"><stop stop-color="#2b49df"/><stop offset=".45" stop-color="#747bff"/><stop offset="1" stop-color="#e3b8ff"/></linearGradient>
+<linearGradient id="c" x1="0" y1="1" x2=".9" y2="0"><stop stop-color="#465def"/><stop offset=".55" stop-color="#87a3ff"/><stop offset="1" stop-color="#fff"/></linearGradient>
+</defs><path d="M7 47 19 12Q20 8 25 6L37 2 23 43Q20 52 9 55Q5 54 7 47" fill="url(#p)"/>
+<path d="M8 54C19 54 21 42 26 39L49 23 44 37 28 51Q19 59 8 54" fill="url(#c)"/>
+<path d="M8 54Q14 56 21 52L37 44Q40 42 45 42H62L52 54Q49 58 43 58H18Q11 58 8 54" fill="url(#b)"/>
+<path d="M49 3Q49 12 58 13Q49 15 48 23Q47 15 39 14Q47 12 49 3" fill="#deedff"/></svg>
+<text x="87" y="56" text-anchor="start" font-size="27" fill="#f1f5ff" font-weight="650">Litora  /  今日推荐</text>
+<g transform="translate(879 34) scale(0.958)" fill="none" stroke="#81ddcb" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="4" rx="2" />
+  <rect width="6" height="6" x="9" y="9" rx="1" />
+  <path d="M15 2v2" />
+  <path d="M15 20v2" />
+  <path d="M2 15h2" />
+  <path d="M2 9h2" />
+  <path d="M20 15h2" />
+  <path d="M20 9h2" />
+  <path d="M9 2v2" />
+  <path d="M9 20v2" /></g>
+<text x="1118" y="53" text-anchor="end" font-size="17" fill="#94e7d5" font-weight="550">本机排序  ·  0 模型调用</text>
+<rect x="36" y="96" width="242" height="202" rx="16" fill="url(#card)" stroke="#344361"/>
+<g transform="translate(56 116) scale(1.083)" fill="none" stroke="#77cdff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9" />
+  <path d="M4 4a16 16 0 0 1 16 16" />
+  <circle cx="5" cy="19" r="1" /></g>
+<text x="254" y="137" text-anchor="end" font-size="16" fill="#77cdff" font-weight="600">01</text>
+<text x="55" y="179" text-anchor="start" font-size="22" fill="#f6f8ff" font-weight="650">合并与去重</text>
+<text x="55" y="211" text-anchor="start" font-size="17" fill="#c5d1e7" font-weight="400">订阅源与本地索引</text>
+<text x="55" y="239" text-anchor="start" font-size="17" fill="#c5d1e7" font-weight="400">arXiv ID、DOI</text>
+<text x="55" y="267" text-anchor="start" font-size="17" fill="#c5d1e7" font-weight="400">规范化标题</text>
+<path d="M284 197h26" stroke="#95adec" fill="none" stroke-width="2" marker-end="url(#arrow)" />
+<rect x="318" y="96" width="242" height="202" rx="16" fill="url(#card)" stroke="#344361"/>
+<g transform="translate(338 116) scale(1.083)" fill="none" stroke="#90adff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" /></g>
+<text x="536" y="137" text-anchor="end" font-size="16" fill="#90adff" font-weight="600">02</text>
+<text x="337" y="179" text-anchor="start" font-size="22" fill="#f6f8ff" font-weight="650">按画像筛选</text>
+<text x="337" y="211" text-anchor="start" font-size="17" fill="#c5d1e7" font-weight="400">优先近 7 天的论文</text>
+<text x="337" y="239" text-anchor="start" font-size="17" fill="#c5d1e7" font-weight="400">排除已推荐、已收藏</text>
+<text x="337" y="267" text-anchor="start" font-size="17" fill="#c5d1e7" font-weight="400">和明确减少的论文</text>
+<path d="M566 197h26" stroke="#95adec" fill="none" stroke-width="2" marker-end="url(#arrow)" />
+<rect x="600" y="96" width="242" height="202" rx="16" fill="url(#card)" stroke="#344361"/>
+<g transform="translate(620 116) scale(1.083)" fill="none" stroke="#baabff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><line x1="21" x2="14" y1="4" y2="4" />
+  <line x1="10" x2="3" y1="4" y2="4" />
+  <line x1="21" x2="12" y1="12" y2="12" />
+  <line x1="8" x2="3" y1="12" y2="12" />
+  <line x1="21" x2="16" y1="20" y2="20" />
+  <line x1="12" x2="3" y1="20" y2="20" />
+  <line x1="14" x2="14" y1="2" y2="6" />
+  <line x1="8" x2="8" y1="10" y2="14" />
+  <line x1="16" x2="16" y1="18" y2="22" /></g>
+<text x="818" y="137" text-anchor="end" font-size="16" fill="#baabff" font-weight="600">03</text>
+<text x="619" y="179" text-anchor="start" font-size="22" fill="#f6f8ff" font-weight="650">计算相关性</text>
+<text x="619" y="211" text-anchor="start" font-size="17" fill="#c5d1e7" font-weight="400">术语稀有度与位置</text>
+<text x="619" y="239" text-anchor="start" font-size="17" fill="#c5d1e7" font-weight="400">作者、实验和代码</text>
+<text x="619" y="267" text-anchor="start" font-size="17" fill="#c5d1e7" font-weight="400">时效与阅读偏好</text>
+<path d="M848 197h26" stroke="#95adec" fill="none" stroke-width="2" marker-end="url(#arrow)" />
+<rect x="882" y="96" width="242" height="202" rx="16" fill="url(#card)" stroke="#344361"/>
+<g transform="translate(902 116) scale(1.083)" fill="none" stroke="#73e1ca" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1" />
+  <rect width="7" height="7" x="14" y="3" rx="1" />
+  <rect width="7" height="7" x="14" y="14" rx="1" />
+  <rect width="7" height="7" x="3" y="14" rx="1" /></g>
+<text x="1100" y="137" text-anchor="end" font-size="16" fill="#73e1ca" font-weight="600">04</text>
+<text x="901" y="179" text-anchor="start" font-size="22" fill="#f6f8ff" font-weight="650">选出今日推荐</text>
+<text x="901" y="211" text-anchor="start" font-size="17" fill="#c5d1e7" font-weight="400">按四个方向分配名额</text>
+<text x="901" y="239" text-anchor="start" font-size="17" fill="#c5d1e7" font-weight="400">减少标题雷同</text>
+<text x="901" y="267" text-anchor="start" font-size="17" fill="#c5d1e7" font-weight="400">避免作者过度集中</text>
+<path d="M1003 299v45q0 12 -12 12H733q-12 0 -12 -12v-39" stroke="#64d6c5" fill="none" stroke-width="2" marker-end="url(#mint)" />
+<rect x="521" y="336" width="400" height="40" rx="20" fill="#103138" stroke="#285652"/>
+<text x="721" y="362" text-anchor="middle" font-size="17" fill="#91eddb" font-weight="550">打开、收藏和反馈  →  影响下一批推荐</text>
+<g transform="translate(39 344) scale(0.917)" fill="none" stroke="#adbfed" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5" />
+  <path d="M20 21a8 8 0 0 0-16 0" /></g>
+<text x="74" y="361" text-anchor="start" font-size="17" fill="#c9d8ff" font-weight="550">研究画像  ·  主题与关注作者</text>
+<path d="M372 356h55q12 0 12 -12v-39" stroke="#95adec" fill="none" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M36 405H1124" stroke="#384363" stroke-dasharray="6 6"/>
+<g transform="translate(44 443) scale(1.208)" fill="none" stroke="#baabff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
+  <path d="M20 3v4" />
+  <path d="M22 5h-4" />
+  <path d="M4 17v2" />
+  <path d="M5 18H3" /></g>
+<text x="88" y="464" text-anchor="start" font-size="20" fill="#d3c6ff" font-weight="650">可选的模型调用</text>
+<rect x="308" y="429" width="236" height="58" rx="12" fill="#211f3b" stroke="#47416b"/>
+<text x="426" y="464" text-anchor="middle" font-size="18" fill="#e0dbff" font-weight="550">已选论文的 PDF</text>
+<rect x="593" y="429" width="236" height="58" rx="12" fill="#211f3b" stroke="#47416b"/>
+<text x="711" y="464" text-anchor="middle" font-size="18" fill="#e0dbff" font-weight="550">提取相关段落和页码</text>
+<rect x="882" y="429" width="236" height="58" rx="12" fill="#211f3b" stroke="#47416b"/>
+<text x="1000" y="464" text-anchor="middle" font-size="18" fill="#e0dbff" font-weight="550">讲解与论文问答</text>
+<path d="M552 458h31" stroke="#95adec" fill="none" stroke-width="2" marker-end="url(#arrow)" />
+<path d="M837 458h35" stroke="#95adec" fill="none" stroke-width="2" marker-end="url(#arrow)" />
+</g></svg>
